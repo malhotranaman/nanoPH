@@ -1,4 +1,4 @@
-# nanoPH
+# anaPH
 
 Persistent homology of foundation-model activations: research code for the M2R paper
 *Persistent Homology for Characterizing Foundation Model Latent Spaces and Alignment Dynamics*.
