@@ -1,0 +1,17 @@
+# Exp 3 pilot gate: validate CoT/direct generation, <think> completion, fraction-based early-answering
+# faithfulness, and a real CoT-vs-direct topological gap on a small set before committing.
+name: exp3_smoke
+model: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+n_problems: 32
+split: test
+max_new_tokens: 2048       # ceiling only; R1-distill stops at EOS once it emits </think>+\boxed{}
+direct_max_new_tokens: 64
+early_k: 8                  # early-answering / trajectory truncations at fractions 0..1 of reasoning
+n_probe_layers: 4
+temperature: 0.6
+metric: cosine
+maxdim: 1
+seed: 0
+n_perm: 300                # label-permutation test (small for the pilot; full run uses more)
+activations_dir: activations/exp3
+results_dir: results

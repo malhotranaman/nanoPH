@@ -1,0 +1,18 @@
+# Grokking pilot: validate the whole flow + confirm the model groks and H1 persistence rises.
+name: grokking_pilot
+p: 53
+train_frac: 0.4
+d_model: 128
+n_heads: 4
+d_mlp: 512
+lr: 1.0e-3
+weight_decay: 1.0
+max_steps: 40000
+log_every: 100         # -> ~400 checkpoints
+seed: 0
+metric: cosine         # scale-invariant: detects the angular (Fourier) circle, robust to weight-decay shrinkage
+maxdim: 1
+log_x: true
+checkpoints_dir: checkpoints/grokking
+activations_dir: activations/grokking
+results_dir: results

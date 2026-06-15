@@ -1,0 +1,26 @@
+# Exp 2 on Mistral-7B (mistralai/Mistral-7B-v0.1; base/pretrained model). bf16 on MPS.
+# License: accept once at https://huggingface.co/mistralai/Mistral-7B-v0.1 and set HF_TOKEN in .env
+# (same flow as Gemma). "mistral" is already in lora_sft.TARGET_MODULES.
+# Source config: does the LoRA fine-tuning; exp2_mistral_tok reuses its checkpoints.
+name: exp2_mistral
+base_model: mistralai/Mistral-7B-v0.1
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+train:
+  dtype: bf16                            # 7B in fp32 (~28 GB weights) is too slow/tight on MPS; bf16 ~14 GB
+  n_train: 6000
+  max_steps: 400                         # save_steps 100 -> 4 checkpoints (+ step 0) = 5 trajectory points
+  save_steps: 100
+  batch_size: 1
+  grad_accum: 32                         # effective batch 32 (batch_size 1 keeps the 7B activation tensor small)
+  learning_rate: 2.0e-4
+  max_length: 256
+  lora: {r: 8, alpha: 16, dropout: 0.05}
+topology: {metric: euclidean, maxdim: 1, n_subsamples: 64, subsample_size: 160, seed: 0}
+eval_n_each: 250
+n_probe_layers: 5
+behavior: {n_each: 60, max_new_tokens: 64, batch_size: 2}
+extract_batch_size: 4
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 0

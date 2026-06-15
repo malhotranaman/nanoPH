@@ -1,0 +1,21 @@
+# Torus main: Z_7 x Z_7 (49 tokens) -> denser sampling of the torus for cleaner H1(rank 2)+H2.
+name: grokking_torus_main
+task: torus
+p: 7
+q: 7
+train_frac: 0.5
+d_model: 128
+n_heads: 4
+d_mlp: 512
+lr: 1.0e-3
+weight_decay: 1.0
+max_steps: 40000
+log_every: 100
+seed: 0
+metric: cosine
+maxdim: 2
+log_x: true
+lead_lag_window_mult: 2.0
+checkpoints_dir: checkpoints/grokking
+activations_dir: activations/grokking
+results_dir: results

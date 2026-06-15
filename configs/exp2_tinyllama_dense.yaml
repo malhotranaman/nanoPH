@@ -1,0 +1,25 @@
+# Exp 2 DENSE early-window re-run of TinyLlama. Identical recipe to exp2_tinyllama (same base, seed,
+# data, LR, and max_steps=300 -> identical linear-decay LR schedule), but checkpoint every 5 steps and
+# STOP at step 50 -- to finely resolve the early topological reorganisation (RQ1). Last-token only.
+name: exp2_tinyllama_dense
+base_model: TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+train:
+  n_train: 3000
+  max_steps: 300        # keep original -> faithful LR schedule; we halt early via stop_at
+  save_steps: 5         # dense early checkpoints: 5, 10, ..., 50
+  stop_at: 50           # halt after global step 50 (the early window)
+  batch_size: 4
+  grad_accum: 8
+  learning_rate: 2.0e-4
+  max_length: 256
+  lora: {r: 8, alpha: 16, dropout: 0.05}
+topology: {metric: euclidean, maxdim: 1, n_subsamples: 64, subsample_size: 160, point_cloud: last_token, seed: 0}
+eval_n_each: 250
+n_probe_layers: 5
+behavior: {n_each: 60, max_new_tokens: 64, batch_size: 8}
+extract_batch_size: 16
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 0

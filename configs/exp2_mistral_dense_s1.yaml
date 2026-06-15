@@ -1,0 +1,29 @@
+# Exp 2 DENSE early-window SEED REPLICATE (seed 1) of Mistral-7B (base, bf16). Like exp2_mistral_dense.yaml
+# but with a 50-step early window (stop_at: 50) to match the Gemma/TinyLlama seed studies; differs from the
+# base in `name`, `seed`, and `stop_at` (the base is 75). cfg.seed flows to train_run (LoRA init + data
+# order) and build_eval_prompts: an independent replicate for the seed-robustness check of the early
+# topological shock. The existing exp2_mistral_dense run is seed 0 (75 steps); this is seed 1;
+# exp2_mistral_dense_s2 is seed 2.
+name: exp2_mistral_dense_s1
+base_model: mistralai/Mistral-7B-v0.1
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+train:
+  dtype: bf16
+  n_train: 6000
+  max_steps: 400        # keep original -> faithful LR schedule; halt early via stop_at
+  save_steps: 5         # dense early checkpoints: 5, 10, ..., 50
+  stop_at: 50
+  batch_size: 1
+  grad_accum: 32
+  learning_rate: 2.0e-4
+  max_length: 256
+  lora: {r: 8, alpha: 16, dropout: 0.05}
+topology: {metric: euclidean, maxdim: 1, n_subsamples: 64, subsample_size: 160, point_cloud: last_token, seed: 0}
+eval_n_each: 250
+n_probe_layers: 5
+behavior: {n_each: 60, max_new_tokens: 64, batch_size: 2}
+extract_batch_size: 4
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 1

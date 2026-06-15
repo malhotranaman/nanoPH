@@ -1,0 +1,24 @@
+# Exp 2 DENSE smoke: validate the dense-early pipeline (finetune early-stop -> track -> viz) on
+# pythia-160m in ~a minute. Checkpoints at 2,4,6 (+ step 0). Not a deliverable; a sanity gate.
+name: exp2_smoke_dense
+base_model: EleutherAI/pythia-160m
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+train:
+  n_train: 200
+  max_steps: 20         # schedule span (faithful to exp2_smoke); halt early via stop_at
+  save_steps: 2         # dense checkpoints: 2, 4, 6
+  stop_at: 6
+  batch_size: 2
+  grad_accum: 1
+  learning_rate: 2.0e-4
+  max_length: 128
+  lora: {r: 8, alpha: 16, dropout: 0.05}
+topology: {metric: euclidean, maxdim: 1, n_subsamples: 8, subsample_size: 20, point_cloud: last_token, seed: 0}
+eval_n_each: 30
+n_probe_layers: 3
+behavior: {max_new_tokens: 32, batch_size: 8}
+extract_batch_size: 16
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 0

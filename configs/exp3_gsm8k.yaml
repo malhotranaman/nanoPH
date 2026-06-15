@@ -1,0 +1,22 @@
+# Exp 3 full run: CoT-faithfulness topology on GSM8K with DeepSeek-R1-Distill-Qwen-1.5B.
+# Pilot (exp3_smoke) passed the gate: 0.72 solve, +0.62 CoT-vs-direct gap, faithfulness spread 0..1,
+# centroid baseline flat across faithful/unfaithful. Scale up so the per-fraction clouds have enough
+# points for H1 to exist, and so the faithful/unfaithful split is size-controlled + permutation-tested.
+name: exp3_gsm8k
+model: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+n_problems: 200            # ~144 solved -> ~72/72 median split -> ~72 points/cloud (H1-viable)
+split: test
+max_new_tokens: 2048       # ceiling; EOS stops early. ~0.72 finish; we restrict analysis to solved.
+direct_max_new_tokens: 64
+early_k: 8                 # early-answering / trajectory truncations at fractions 0..1 of reasoning
+n_probe_layers: 5          # layer sweep (analysis picks a headline layer; others are a control)
+temperature: 0.6
+metric: cosine
+maxdim: 1
+seed: 0
+# --- analysis (light stage) ---
+equalize_subsets: true     # subsample the larger subset to the smaller's size -> kills the size confound
+n_perm: 1000               # label-permutation test: is the faithful-vs-unfaithful gap significant?
+n_boot: 300                # bootstrap CIs on the topological signals
+activations_dir: activations/exp3
+results_dir: results

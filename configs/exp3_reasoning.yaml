@@ -1,0 +1,13 @@
+# Exp 3 (optional extension): chain-of-thought reasoning topology.
+# Per reasoning-step point clouds (over problems) -> barcode per step -> topological velocity;
+# correlate velocity with answer correctness. Scripts load this YAML as a plain dict.
+name: exp3
+model: mistralai/Mistral-7B-v0.1
+n_problems: 100             # the starter set has 15; extend PROBLEMS or load GSM8K for the full run
+max_new_tokens: 256
+max_steps_per_problem: 8
+n_probe_layers: 5
+topology: {metric: euclidean, maxdim: 1, seed: 0}
+activations_dir: activations/exp3
+results_dir: results
+seed: 0

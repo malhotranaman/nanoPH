@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+.env
+
+# OS
+.DS_Store
+
+# Heavy artifacts (regenerate via the pipeline; never committed)
+activations/
+checkpoints/
+models/
+logs/
+results/summaries/
+*.npz
+*.npy
+*.pt
+*.pth
+*.safetensors
+*.pkl
+*.parquet

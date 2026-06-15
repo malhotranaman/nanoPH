@@ -1,0 +1,23 @@
+# Exp 2 on Gemma-3-1B (GATED). Before running:
+#   1) accept the license at https://huggingface.co/google/gemma-3-1b-pt  (while logged in)
+#   2) put HF_TOKEN=<your token> in .env  (bootstrap_env loads it before torch)
+name: exp2_gemma
+base_model: google/gemma-3-1b-pt
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+train:
+  n_train: 3000
+  max_steps: 300
+  save_steps: 50
+  batch_size: 4
+  grad_accum: 8
+  learning_rate: 2.0e-4
+  max_length: 256
+  lora: {r: 8, alpha: 16, dropout: 0.05}
+topology: {metric: euclidean, maxdim: 1, n_subsamples: 64, subsample_size: 160, seed: 0}
+eval_n_each: 250
+n_probe_layers: 5
+behavior: {n_each: 60, max_new_tokens: 64, batch_size: 8}   # behaviour metrics need far fewer prompts than topology
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 0

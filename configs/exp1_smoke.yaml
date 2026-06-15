@@ -1,0 +1,21 @@
+# Smoke test: validate the entire pipeline end-to-end on a tiny model (~320 MB), no big download.
+# Goal is to shake out shape / padding / npz bugs in well under a minute -- NOT real accuracy.
+name: exp1_smoke
+prompt_set: smoke           # 10 clean + 10 adversarial inline prompts
+seed: 0
+activations_dir: activations/exp1
+results_dir: results
+
+model:
+  name: EleutherAI/pythia-160m
+  n_probe_layers: 5         # pythia-160m has 12 layers
+  batch_size: 16
+  max_length: 64
+  dtype: float32            # tiny model: fp32 is instant and avoids any MPS bf16 quirks
+
+topology:
+  metric: euclidean
+  maxdim: 1
+  n_subsamples: 20          # 20 barcodes per (condition, layer)
+  subsample_size: 8         # draw 8 of the 10 prompts each time
+  seed: 0

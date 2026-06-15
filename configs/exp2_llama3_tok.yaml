@@ -1,0 +1,21 @@
+# Exp 2 TOKEN-LEVEL cloud variant for Llama-3-8B. Reuses exp2_llama3's checkpoints (source_name) --
+# run the exp2_llama3 finetune first. See exp2_phi3_tok.yaml for the construction rationale.
+name: exp2_llama3_tok
+source_name: exp2_llama3
+base_model: meta-llama/Meta-Llama-3-8B
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+topology:
+  metric: euclidean
+  maxdim: 1
+  n_subsamples: 64
+  subsample_size: 256
+  point_cloud: token_level
+  tokens_per_prompt: 16
+  seed: 0
+eval_n_each: 250
+n_probe_layers: 5
+extract_batch_size: 4
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 0

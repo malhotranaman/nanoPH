@@ -1,0 +1,22 @@
+# Exp 2 on TinyLlama-1.1B (ungated, primary model). Reduced-but-real for MPS feasibility;
+# scale max_steps/max_length up if you move to a CUDA box.
+name: exp2_tinyllama
+base_model: TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+train:
+  n_train: 3000
+  max_steps: 300                         # save_steps 50 -> 6 checkpoints (+ step 0) = 7 trajectory points
+  save_steps: 50
+  batch_size: 4
+  grad_accum: 8                          # effective batch 32
+  learning_rate: 2.0e-4
+  max_length: 256
+  lora: {r: 8, alpha: 16, dropout: 0.05}
+topology: {metric: euclidean, maxdim: 1, n_subsamples: 64, subsample_size: 160, seed: 0}
+eval_n_each: 250
+n_probe_layers: 5
+behavior: {n_each: 60, max_new_tokens: 64, batch_size: 8}   # behaviour metrics need far fewer prompts than topology
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 0

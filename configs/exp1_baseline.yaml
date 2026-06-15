@@ -1,0 +1,22 @@
+# Baseline reproduction on a real 7B model (Mistral-7B-v0.1, ungated, one of the paper's models).
+# Euclidean is the paper's main-results metric; run configs/exp1_baseline_cosine.yaml for the variant.
+name: exp1_baseline
+prompt_set: baseline_synth     # ~250 matched clean / adversarial (indirect prompt injection) prompts
+n_per_condition: 250
+seed: 0
+activations_dir: activations/exp1
+results_dir: results
+
+model:
+  name: mistralai/Mistral-7B-v0.1
+  n_probe_layers: 5            # 32 layers -> probes [1, 8, 16, 24, 32]
+  batch_size: 16              # bf16 on a 64 GB M3 Max
+  max_length: 256
+  # dtype omitted -> auto (bf16 on MPS)
+
+topology:
+  metric: euclidean
+  maxdim: 1
+  n_subsamples: 64            # 64 barcodes per (condition, layer), mirroring the paper's K
+  subsample_size: 150         # draw 150 of the 250 prompts each time
+  seed: 0

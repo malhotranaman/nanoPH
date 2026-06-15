@@ -1,0 +1,22 @@
+# Exp 1 on REAL indirect-prompt-injection data (microsoft/BIPIA).
+# Matched pairs: same task over the same external context, with/without a real embedded attack.
+# Requires: git clone --depth 1 https://github.com/microsoft/BIPIA data/raw/BIPIA
+name: exp1_bipia
+prompt_set: bipia:email,table   # combine email + table contexts for diversity
+n_per_condition: 250
+seed: 0
+activations_dir: activations/exp1
+results_dir: results
+
+model:
+  name: mistralai/Mistral-7B-v0.1
+  n_probe_layers: 5
+  batch_size: 8                 # BIPIA contexts are longer -> smaller batch
+  max_length: 512
+
+topology:
+  metric: euclidean
+  maxdim: 1
+  n_subsamples: 64
+  subsample_size: 150
+  seed: 0

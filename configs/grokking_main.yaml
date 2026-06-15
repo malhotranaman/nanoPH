@@ -1,0 +1,19 @@
+# Grokking main run: Nanda's canonical p=113 (comparable to Monod et al. 2605.06352).
+name: grokking_main
+p: 113
+train_frac: 0.3
+d_model: 128
+n_heads: 4
+d_mlp: 512
+lr: 1.0e-3
+weight_decay: 1.0
+max_steps: 40000
+log_every: 100         # -> ~400 checkpoints (dense enough for lead-lag)
+seed: 0
+metric: cosine         # scale-invariant: detects the angular (Fourier) circle
+maxdim: 1
+lead_lag_window_mult: 2.0
+log_x: true
+checkpoints_dir: checkpoints/grokking
+activations_dir: activations/grokking
+results_dir: results

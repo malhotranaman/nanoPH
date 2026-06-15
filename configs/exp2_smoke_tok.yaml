@@ -1,0 +1,21 @@
+# Exp 2 TOKEN-LEVEL smoke: validate the new pooled-token path on pythia-160m in minutes.
+# Reuses exp2_smoke's checkpoints (run the exp2_smoke finetune first), so finetune is NOT repeated.
+name: exp2_smoke_tok
+source_name: exp2_smoke
+base_model: EleutherAI/pythia-160m
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+topology:
+  metric: euclidean
+  maxdim: 1
+  n_subsamples: 8
+  subsample_size: 32
+  point_cloud: token_level
+  tokens_per_prompt: 8
+  seed: 0
+eval_n_each: 30
+n_probe_layers: 3
+extract_batch_size: 8
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 0

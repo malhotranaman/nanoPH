@@ -1,0 +1,25 @@
+# Exp 2 on Phi-3-mini-3.8B (microsoft/Phi-3-mini-4k-instruct; MIT, ungated). bf16 on MPS.
+# Phi-3 is INSTRUCT-tuned, so step 0 already refuses -- a useful contrast to the base models.
+# This is the "source" config: it does the LoRA fine-tuning; exp2_phi3_tok reuses its checkpoints.
+name: exp2_phi3
+base_model: microsoft/Phi-3-mini-4k-instruct
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+train:
+  dtype: bf16                            # 3.8B fits fp32 in 64 GB but bf16 is faster on MPS
+  n_train: 6000                          # scaled up from the 1B configs (3000)
+  max_steps: 400                         # save_steps 100 -> 4 checkpoints (+ step 0) = 5 trajectory points
+  save_steps: 100
+  batch_size: 2
+  grad_accum: 16                         # effective batch 32 (matches the 1B configs for comparability)
+  learning_rate: 2.0e-4
+  max_length: 256
+  lora: {r: 8, alpha: 16, dropout: 0.05}
+topology: {metric: euclidean, maxdim: 1, n_subsamples: 64, subsample_size: 160, seed: 0}
+eval_n_each: 250
+n_probe_layers: 5
+behavior: {n_each: 60, max_new_tokens: 64, batch_size: 4}
+extract_batch_size: 8
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 0

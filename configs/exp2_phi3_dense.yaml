@@ -1,0 +1,26 @@
+# Exp 2 DENSE early-window re-run of Phi-3-mini (instruct, bf16). Identical recipe to exp2_phi3
+# (max_steps=400 -> faithful LR schedule), but checkpoint every 5 steps and STOP at step 75 -- a
+# slightly longer early window for the larger model. Last-token clouds only (no token-level).
+name: exp2_phi3_dense
+base_model: microsoft/Phi-3-mini-4k-instruct
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+train:
+  dtype: bf16
+  n_train: 6000
+  max_steps: 400        # keep original -> faithful LR schedule; halt early via stop_at
+  save_steps: 5         # dense early checkpoints: 5, 10, ..., 75
+  stop_at: 75
+  batch_size: 2
+  grad_accum: 16
+  learning_rate: 2.0e-4
+  max_length: 256
+  lora: {r: 8, alpha: 16, dropout: 0.05}
+topology: {metric: euclidean, maxdim: 1, n_subsamples: 64, subsample_size: 160, point_cloud: last_token, seed: 0}
+eval_n_each: 250
+n_probe_layers: 5
+behavior: {n_each: 60, max_new_tokens: 64, batch_size: 4}
+extract_batch_size: 8
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 0

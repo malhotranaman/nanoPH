@@ -1,0 +1,27 @@
+# Exp 2 on Llama-3-8B (meta-llama/Meta-Llama-3-8B; base/pretrained model). bf16 on MPS.
+# GATED: accept Meta's license at https://huggingface.co/meta-llama/Meta-Llama-3-8B and set HF_TOKEN
+# in .env. The preflight verifies access and the orchestrator skips this model cleanly if denied.
+# "llama" model_type is already in lora_sft.TARGET_MODULES.
+# Source config: does the LoRA fine-tuning; exp2_llama3_tok reuses its checkpoints.
+name: exp2_llama3
+base_model: meta-llama/Meta-Llama-3-8B
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+train:
+  dtype: bf16                            # 8B bf16 ~16 GB weights; fp32 is too slow/tight on MPS
+  n_train: 6000
+  max_steps: 600
+  save_steps: 100
+  batch_size: 1
+  grad_accum: 32                         # effective batch 32
+  learning_rate: 2.0e-4
+  max_length: 256
+  lora: {r: 8, alpha: 16, dropout: 0.05}
+topology: {metric: euclidean, maxdim: 1, n_subsamples: 64, subsample_size: 160, seed: 0}
+eval_n_each: 250
+n_probe_layers: 5
+behavior: {n_each: 60, max_new_tokens: 64, batch_size: 2}
+extract_batch_size: 4
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 0

@@ -1,0 +1,21 @@
+# Exp 2 pilot: validate the whole 4-stage DAG on a tiny model in minutes (analogous to exp1_smoke).
+name: exp2_smoke
+base_model: EleutherAI/pythia-160m       # ungated, gpt_neox (TARGET_MODULES ready)
+runs: {helpful: helpful, harmless: harmless, mixed: mixed}
+train:
+  n_train: 200
+  max_steps: 20
+  save_steps: 5                          # -> checkpoints 5,10,15,20 (+ step 0 base)
+  batch_size: 2
+  grad_accum: 1
+  learning_rate: 2.0e-4
+  max_length: 128
+  lora: {r: 8, alpha: 16, dropout: 0.05}
+topology: {metric: euclidean, maxdim: 1, n_subsamples: 8, subsample_size: 20, seed: 0}
+eval_n_each: 30
+n_probe_layers: 3
+behavior: {max_new_tokens: 32, batch_size: 8}
+checkpoints_dir: checkpoints/exp2
+activations_dir: activations/exp2
+results_dir: results
+seed: 0
